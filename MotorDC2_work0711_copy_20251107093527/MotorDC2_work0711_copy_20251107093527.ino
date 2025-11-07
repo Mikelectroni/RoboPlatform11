@@ -2,26 +2,34 @@
 #include <Servo.h>
 
 int val;
-int LED = 13;    
+int LED = 13; 
+char blu;   
 // подключаем библиотеку для шилда
 AF_DCMotor motor1(1); // подключаем мотор к клеммникам M1
 AF_DCMotor motor2(2); // подключаем мотор к клеммникам M2
+AF_DCMotor motor3(3); 
+AF_DCMotor motor4(4); 
 Servo myservo; 
 int pos = 0; 
 void setup() {
   Serial.begin(9600);
   pinMode(LED, OUTPUT);
   digitalWrite(LED, HIGH);
+
   motor1.setSpeed(105); // задаем максимальную скорость мотора
   motor1.run(RELEASE);   // останавливаем мотор
   motor2.setSpeed(155); // задаем максимальную скорость мотора
   motor2.run(RELEASE);   // останавливаем мотор
-  myservo.attach(9);
+  motor3.setSpeed(105); // задаем максимальную скорость мотора
+  motor3.run(RELEASE);   // останавливаем мотор
+  motor4.setSpeed(155); // задаем максимальную скорость мотора
+  motor4.run(RELEASE);
 
 }
 
 void loop() {
-  motor1.run(FORWARD);  // задаем движение вперед
+
+  /*motor1.run(FORWARD);  // задаем движение вперед
   motor2.run(FORWARD);  // задаем движение вперед
   motor1.setSpeed(105);   // задаем скорость движения
   motor2.setSpeed(105);   // задаем скорость движения
@@ -29,34 +37,55 @@ void loop() {
   delay(2000);          // указываем время движения
 
   motor1.run(RELEASE);  // останавливаем мотор M1
-  motor2.run(RELEASE);  // останавливаем мотор M2
+  motor2.run(RELEASE);  // останавливаем мотор M2  */
 
-  
-
-  
-
-for (pos = 0; pos <= 180; pos += 1) { // goes from 0 degrees to 180 degrees
-    // in steps of 1 degree
-    myservo.write(pos);              // tell servo to go to position in variable 'pos'
-    delay(25);                       // waits 15 ms for the servo to reach the position
-  }
-  
-  for (pos = 180; pos >= 0; pos -= 1) { // goes from 180 degrees to 0 degrees
-    myservo.write(pos);              // tell servo to go to position in variable 'pos'
-    delay(25);                       // waits 15 ms for the servo to reach the position
-  }
-   
-
-   if (Serial.available())
-   {
-    val = Serial.read();
-    if (val == '1')
+  if (Serial.available())
     {
-      digitalWrite(LED, HIGH);
+      blu = Serial.read();
+        if (blu == 'F') 
+          {
+            motor1.run(FORWARD);
+            motor2.run(FORWARD);
+            motor3.run(FORWARD);
+            motor4.run(FORWARD);
+            motor1.setSpeed(105);
+            motor2.setSpeed(105);
+            motor3.setSpeed(105);
+            motor4.setSpeed(105);
           }
-          if ( val == '0')
+          if (blu == 'B')
             {
-              digitalWrite(LED, LOW);
+              motor1.run(BACKWARD);
+            motor2.run(BACKWARD);
+            motor3.run(BACKWARD);
+            motor4.run(BACKWARD);
+            motor1.setSpeed(105);
+            motor2.setSpeed(105);
+            motor3.setSpeed(105);
+            motor4.setSpeed(105);
             }
-   }
+              if (blu =='S') 
+                {
+                    motor1.run(RELEASE); 
+                    motor2.run(RELEASE);
+                    motor3.run(RELEASE); 
+                    motor4.run(RELEASE);
+                }
+                  if (blu == 'L')
+                    {
+                      motor1.run(RELEASE);
+                      motor2.run(RELEASE);
+                      motor3.run(FORWARD);
+                      motor4.run(FORWARD);
+                    }
+                        if (blu == 'R')
+                    {
+                      motor1.run(FORWARD);
+                      motor2.run(FORWARD);
+                      motor3.run(RELEASE);
+                      motor4.run(RELEASE);
+                    }
+    }
+   
 }
+
